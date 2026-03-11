@@ -1,5 +1,9 @@
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
+app.UseSwagger();
+app.UseSwaggerUI();
 builder.WebHost.UseUrls("http://localhost:8080");
 
 var app = builder.Build();
