@@ -2,13 +2,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.WebHost.UseUrls("http://localhost:5000");
 
+
 var app = builder.Build();
-
-app.UseStaticFiles();
-app.UseRouting();
-
-app.Run();
-
 app.MapGet("/api/flowers", () =>
 {
     var flowers = new[]
@@ -21,3 +16,19 @@ app.MapGet("/api/flowers", () =>
 
     return flowers;
 });
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAll",
+        policy =>
+        {
+            policy.AllowAnyOrigin();
+            policy.AllowAnyHeader();
+            policy.AllowAnyMethod();
+        });
+});
+app.UseStaticFiles();
+app.UseRouting();
+
+app.Run();
+
