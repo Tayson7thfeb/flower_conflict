@@ -8,3 +8,16 @@ app.UseStaticFiles();
 app.UseRouting();
 
 app.Run();
+
+app.MapGet("/api/flowers", () =>
+{
+    var flowers = new[]
+    {
+        new { Id = 1, Name = "Hoa hồng" },
+        new { Id = 2, Name = "Hoa lan" },
+        new { Id = 3, Name = "Hoa tulip" },
+        new { Id = 4, Name = "Hoa cúc" }
+    };
+
+    return flowers;
+});
