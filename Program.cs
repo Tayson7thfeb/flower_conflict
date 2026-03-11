@@ -1,12 +1,21 @@
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+var builder = WebApplication.CreateBuilder(args);
+
+builder.WebHost.UseUrls("http://localhost:8080");
 
 var app = builder.Build();
-
-app.UseSwagger();
-app.UseSwaggerUI();
 
 app.MapGet("/", () =>
 {
     return "Flower Shop API - Developer B";
-});git commit -am "B1: add Swagger"
+});
+app.MapGet("/api/flowers", () =>
+{
+    var flowers = new[]
+    {
+        new { id = 1, name = "Rose", category = "Romantic" },
+        new { id = 2, name = "Orchid", category = "Luxury" }
+    };
+
+    return flowers;
+});
+app.Run();
