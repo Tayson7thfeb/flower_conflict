@@ -2,8 +2,24 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.WebHost.UseUrls("http://localhost:5000");
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAll",
+        policy =>
+        {
+            policy.AllowAnyOrigin();
+            policy.AllowAnyHeader();
+            policy.AllowAnyMethod();
+        });
+});
 
 var app = builder.Build();
+
+app.UseStaticFiles();
+app.UseRouting();
+
+app.UseCors("AllowAll");
+
 app.MapGet("/api/flowers", () =>
 {
     var flowers = new[]
@@ -17,18 +33,15 @@ app.MapGet("/api/flowers", () =>
     return flowers;
 });
 
-builder.Services.AddCors(options =>
+app.UseExceptionHandler(errorApp =>
 {
-    options.AddPolicy("AllowAll",
-        policy =>
-        {
-            policy.AllowAnyOrigin();
-            policy.AllowAnyHeader();
-            policy.AllowAnyMethod();
-        });
+    errorApp.Run(async context =>
+    {
+        context.Response.StatusCode = 500;
+        context.Response.ContentType = "application/json";
+
+        await context.Response.WriteAsync("{\"error\":\"Server error from A\"}");
+    });
 });
-app.UseStaticFiles();
-app.UseRouting();
 
 app.Run();
-
